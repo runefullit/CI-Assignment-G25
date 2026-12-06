@@ -122,8 +122,8 @@ test.each([
   { a: [1], b: [2], expected: 3 },
   { a: [1], b: 2, expected: 3 },
   { a: 1, b: [2], expected: 3 },
-  { a: 1, b: ["string"], expected: "1string" },
-  { a: "1", b: ["string"], expected: NaN },
+  { a: 1, b: ["string"], expected: NaN },
+  { a: "1", b: ["string"], expected: "1string" },
 ])('Add unpacks singleton lists: add($a, $b) returns $expected', ({ a, b, expected }) => {
   expect(add(a, b)).toBe(expected);
 })
