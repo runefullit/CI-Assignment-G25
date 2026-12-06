@@ -85,10 +85,62 @@ test('Adding integer and low prevision floating point numbers: add(1.5, 1.25) re
  * Note: maybe constructing parameters with functions and operators is bad form.
  */
 test.each([
-  { a: 2**32, b: 2**32, expected: 2**33},
-  { a: 2**126, b: 2**126, expected: 2**127},
-  { a: -(2**126), b: 2**127, expected: 2**126},
-  { a: -(2**83), b: 2**82+1, expected: -(2**82+1)},
+  { a: 2**32, b: 2**32, expected: 2**33 },
+  { a: 2**126, b: 2**126, expected: 2**127 },
+  { a: -(2**126), b: 2**127, expected: 2**126 },
+  { a: -(2**83), b: 2**82+1, expected: -(2**82+1) },
 ])('Adding large integers: add($a, $b) returns $expected', ({ a, b, expected }) => {
   expect(add(a, b)).toBe(expected);
 })
+
+/**
+ * One or more inputs are not numbers
+ */
+test.each([
+  { a: NaN, b: NaN, expected: NaN },
+  { a: NaN, b: 1, expected: NaN },
+  { a: 1, b: NaN, expected: NaN },
+])('One or both inputs are not numbers: add($a, $b) returns $expected', ({ a, b, expected }) => {
+  expect(add(a, b)).toBe(expected);
+})
+
+/**
+ * One or more inputs are strings
+ */
+test.each([
+  { a: "test", b: "string", expected: "teststring" },
+  { a: "test", b: 1, expected: "test1" },
+  { a: 1, b: "string", expected: "1string" },
+])('Add functions as string concatenation when one or both parameters are strings: add($a, $b) returns $expected', ({ a, b, expected }) => {
+  expect(add(a, b)).toBe(expected);
+})
+
+/**
+ * One or more inputs are singleton lists
+ */
+test.each([
+  { a: [1], b: [2], expected: 3 },
+  { a: [1], b: 2, expected: 3 },
+  { a: 1, b: [2], expected: 3 },
+  { a: 1, b: ["string"], expected: "1string" },
+  { a: "1", b: ["string"], expected: NaN },
+])('Add unpacks singleton lists: add($a, $b) returns $expected', ({ a, b, expected }) => {
+  expect(add(a, b)).toBe(expected);
+})
+
+/**
+ * One or more inputs are lists
+ */
+test.each([
+  { a: [1], b: [2, 3], expected: NaN },
+  { a: [1,2], b: 3, expected: NaN },
+  { a: 1, b: [2, 3], expected: NaN },
+  { a: 1, b: [2, 3], expected: NaN },
+  { a: ["test"], b: ["string", 3], expected: NaN },
+  { a: ["test","string"], b: 3, expected: NaN },
+  { a: ["test","string"], b: "3", expected: "test,string3"},
+])('Add returns NaN if either paramter is multi-element list: add($a, $b) returns $expected', ({ a, b, expected }) => {
+  expect(add(a, b)).toBe(expected);
+})
+
+// There's too much weird stuff going on with javascript + operator, I'm done.
