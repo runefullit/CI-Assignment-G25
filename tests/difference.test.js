@@ -58,7 +58,7 @@ test.each([
 })
 
 /**
- * SameValueZero comparison 
+ * SameValueZero comparison
  */
 test.each([
   { array: [NaN, 1], values: [[NaN]], expected: [1] },
@@ -119,5 +119,20 @@ test.each([
   { array: [[1, 2], 3], values: [[[1, 2], 3]], expected: [[1, 2], 3] },
   { array: [[1, 2], 3], values: [[3]], expected: [[1, 2]] },
 ])('Nested arrays are treated as their own values: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  expect(difference(array, ...values)).toEqual(expected);
+})
+
+/**
+ * Non-array-like inputs
+ */
+test.each([
+  { array: 5, values: [], expected: [] },
+  { array: NaN, values: [], expected: [] },
+  { array: true, values: [], expected: [] },
+  { array: Symbol('a'), values: [], expected: [] },
+  { array: null, values: [], expected: [] },
+  { array: 10n, values: [], expected: [] },
+  { array: new Set([1,2,3]), values: [], expected: [] },
+])('Non-array-like inputs yield empty array: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
   expect(difference(array, ...values)).toEqual(expected);
 })
