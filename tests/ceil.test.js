@@ -9,8 +9,8 @@ test.each([
 })
 
 test.each([
-  { val: 4.000000001, expected: 5 },
-  { val: 4.999999999, expected: 5 },
+  { val: 4.000000000000000000001, expected: 5 },
+  { val: 4.999999999999999999999, expected: 5 },
 ])('Finding ceil close to upper and lower limit: ceil($val) returns $expected', ({ val, expected }) => {
   expect(ceil(val)).toBe(expected);
 })
