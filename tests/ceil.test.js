@@ -9,8 +9,8 @@ test.each([
 })
 
 test.each([
-  { val: 4.000000001, expected: 5 },
-  { val: 4.999999999, expected: 5 },
+  { val: 4.000000000000000000001, expected: 5 },
+  { val: 4.999999999999999999999, expected: 5 },
 ])('Finding ceil close to upper and lower limit: ceil($val) returns $expected', ({ val, expected }) => {
   expect(ceil(val)).toBe(expected);
 })
@@ -73,9 +73,4 @@ test('Precision given as integer valued float: ceil(6.004, 1.0) returns 6.1', ()
 
 test('Precision given as float that can not be treated as integer: ceil(6.004, 1.5) returns NaN', () => {
   expect(ceil(6.004, 1.5)).toBe(NaN);
-})
-
-
-test.failing('Finding ceil very close to lower limit: ceil(4.00000000000000000001) returns 5', () => {
-  expect(ceil(4.00000000000000000001)).toBe(5);
 })
