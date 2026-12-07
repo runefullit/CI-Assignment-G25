@@ -32,3 +32,32 @@ test.each([
 ])('An empty or nullish input returns an empty array: filter($arr) returns $expected', ({ arr, expected }) => {
   expect(filter(arr, () => true)).toStrictEqual(expected)
 })
+
+test.each([
+  {
+    description: 'mixed value types',
+    arr: [null, undefined, NaN, 0, false, '', 'text', 1n, Symbol.for('value'), {}, []],
+    pred: () => true,
+    expected: [null, undefined, NaN, 0, false, '', 'text', 1n, Symbol.for('value'), {}, []],
+  },
+  {
+    description: 'string input',
+    arr: 'a1b2',
+    pred: (value) => Number.isInteger(Number(value)),
+    expected: ['1', '2'],
+  },
+  {
+    description: 'typed array input',
+    arr: new Uint8Array([0, 1, 255]),
+    pred: (value) => value > 0,
+    expected: [1, 255],
+  },
+  {
+    description: 'array-like object with a string length',
+    arr: { 0: 'keep', 1: 0, length: '2' },
+    pred: (value) => Boolean(value),
+    expected: ['keep'],
+  },
+])('Input fuzz: $description: filter($arr, $pred) returns $expected', ({ arr, pred, expected }) => {
+  expect(filter(arr, pred)).toStrictEqual(expected)
+})
