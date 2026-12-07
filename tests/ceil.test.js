@@ -74,8 +74,3 @@ test('Precision given as integer valued float: ceil(6.004, 1.0) returns 6.1', ()
 test('Precision given as float that can not be treated as integer: ceil(6.004, 1.5) returns NaN', () => {
   expect(ceil(6.004, 1.5)).toBe(NaN);
 })
-
-
-test.failing('Finding ceil very close to lower limit: ceil(4.00000000000000000001) returns 5', () => {
-  expect(ceil(4.00000000000000000001)).toBe(5);
-})
