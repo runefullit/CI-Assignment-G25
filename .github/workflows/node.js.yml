@@ -36,5 +36,5 @@ jobs:
       run: npm run test:coverage
 
     - name: Upload coverage to Coveralls
-      if: ${{ !cancelled() }}
+      if: ${{ !cancelled() && github.event_name == 'push' }}
       uses: coverallsapp/github-action@v2
