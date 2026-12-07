@@ -10,7 +10,6 @@ test.each([
   expect(divide(a, b)).toBe(expected);
 })
 
-
 test.each([
   { a: 6, b: 4, expected: 1.5 },
   { a: 5, b: 4, expected: 1.25 },
@@ -37,6 +36,37 @@ test.each([
 ])('Negative integer divisions expecting positive integer result: divide($a, $b) returns $expected', ({ a, b, expected }) => {
   expect(divide(a, b)).toBe(expected);
 })
+
+test.each([
+  { a: 10, b: 2.5, expected: 4 },
+  { a: 10, b: -2.5, expected: -4 },
+  { a: -10, b: 2.5, expected: -4 },
+  { a: -10, b: -2.5, expected: 4 },
+  { a: 5, b: 0.1, expected: 50 },
+])('Dividing integer with float: divide($a, $b) returns $expected', ({ a, b, expected }) => {
+  expect(divide(a, b)).toBe(expected);
+})
+
+test.each([
+  { a: 3.6, b: 3, expected: 1.2 },
+  { a: 3.6, b: -3, expected: -1.2 },
+  { a: -3.6, b: 3, expected: -1.2 },
+  { a: -3.6, b: -3, expected: 1.2 },
+  { a: 0.6, b: 10, expected: 0.06 },
+])('Dividing float with integer: divide($a, $b) returns $expected', ({ a, b, expected }) => {
+  expect(divide(a, b)).toBe(expected);
+})
+
+test.each([
+  { a: 3.6, b: 0.5, expected: 7.2 },
+  { a: 3.6, b: -0.5, expected: -7.2 },
+  { a: -3.6, b: 0.5, expected: -7.2 },
+  { a: -3.6, b: -0.5, expected: 7.2 },
+  { a: 0.6, b: 2.5, expected: 0.24 },
+])('Dividing float with float: divide($a, $b) returns $expected', ({ a, b, expected }) => {
+  expect(divide(a, b)).toBe(expected);
+})
+
 
 test.each([
   { a: 5, b: 0, expected: Infinity },
