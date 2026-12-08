@@ -65,7 +65,7 @@ test('No arguments returns undefined: defaultTo() returns undefined', () => {
  */
 test.each([
   { value: NaN, defaultValue: 10, expected: 10 },
-  { value: NaN, defaultValue: 'default', expected: 10 },
+  { value: NaN, defaultValue: 'default', expected: 'default' },
 ])('NaN returns the default: defaultTo($value, $defaultValue) returns $expected', ({ value, defaultValue, expected }) => {
   expect(defaultTo(value, defaultValue)).toBe(expected);
 })
