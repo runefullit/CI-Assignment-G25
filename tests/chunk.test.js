@@ -7,25 +7,6 @@ jest.unstable_mockModule('../src/toInteger.js', () => ({ default: toIntegerMock 
 
 const { default: chunk } = await import('../src/chunk.js')
 
-// test('Chunk uses each give slice once', () => {
-//   sliceMock
-//     .mockReturnValueOnce(['a', 'b'])
-//     .mockReturnValueOnce(['c', 'd'])
-//   toIntegerMock.whenCalledWith(2).mockReturnValue(2)
-//
-//   expect(chunk(['a', 'b', 'c', 'd'], 2)).toEqual([['a', 'b'], ['c', 'd']])
-// })
-//
-// test('Chunk has shorter final array when array length is not divisible by chunk length', () => {
-//   sliceMock
-//     .mockReturnValueOnce(['a', 'b', 'c'])
-//     .mockReturnValueOnce(['d'])
-//   toIntegerMock.whenCalledWith(3).mockReturnValue(3)
-//
-//   expect(chunk(['a', 'b', 'c', 'd'], 3)).toEqual([['a', 'b', 'c'], ['d']])
-// })
-
-
 test.each([
   { array: ['a', 'b', 'c', 'd'], num: 2, expected: [['a', 'b'], ['c', 'd']] },
   { array: ['a', 'b', 'c', 'd'], num: 3, expected: [['a', 'b', 'c'], ['d']] },
