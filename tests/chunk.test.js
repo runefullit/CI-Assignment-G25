@@ -1,6 +1,11 @@
-import { test, expect } from '@jest/globals'
-import chunk from '../src/chunk.js'
+import { jest, test, expect } from '@jest/globals'
 
+const sliceMock = jest.fn()
+jest.unstable_mockModule('../src/slice.js', () => ({ default: sliceMock }))
+const toIntegerMock = jest.fn()
+jest.unstable_mockModule('../src/toInteger.js', () => ({ default: toIntegerMock }))
+
+const { default: chunk } = await import('../src/chunk.js')
 /*
 Notes:
 - resIndex isn't updated in the function. As result, only the first element of the result array is populated repeatedly.
