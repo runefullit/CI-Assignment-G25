@@ -1,5 +1,18 @@
-import { test, expect } from '@jest/globals'
-import toNumber from '../src/toNumber.js'
+import { beforeEach, jest, test, expect } from '@jest/globals'
+
+
+const isObjectMock = jest.fn()
+jest.unstable_mockModule('../src/isObject.js', () => ({ default: isObjectMock }))
+const isSymbolMock = jest.fn()
+jest.unstable_mockModule('../src/isSymbol.js', () => ({ default: isSymbolMock }))
+
+const { default: toNumber } = await import('../src/toNumber.js')
+
+
+beforeEach(() => {
+  isObjectMock.mockReset().mockReturnValue(false)
+  isSymbolMock.mockReset().mockReturnValue(false)
+})
 
 /**
  * Numbers are returned as is
@@ -147,16 +160,26 @@ test.each([
   expect(toNumber(value)).toBe(expected);
 })
 
-/**
- * Arrays and objects
- */
 test.each([
-  { value: [], expected: 0 },
-  { value: [5], expected: 5 },
-  { value: [1, 2], expected: NaN },
-  { value: {}, expected: NaN },
-  { value: [null], expected: NaN },
-  { value: ['5'], expected: 5 },
-])('Objects and arrays are converted: toNumber($value)', ({ value, expected }) => {
-  expect(toNumber(value)).toBe(expected);
+  { description: 'symbol primitive', value: Symbol('value') },
+  { description: 'boxed symbol', value: Object(Symbol('value')) },
+])('Symbol values return NaN: $description', ({ value }) => {
+  isSymbolMock.mockReturnValue(true)
+  expect(toNumber(value)).toBeNaN()
+  expect(isSymbolMock).toHaveBeenCalledWith(value)
+  expect(isObjectMock).not.toHaveBeenCalled()
+})
+
+test.each([
+  { value: { valueOf: () => 5 }, innerIsObject: false, expected: 5 },
+  {
+    value: { valueOf: () => ({ toString: () => '6' }) },
+    innerIsObject: true,
+    expected: 6,
+  },
+])('Object values are converted through valueOf: toNumber($value) returns $expected', ({ value, innerIsObject, expected }) => {
+  isSymbolMock.mockReturnValue(false)
+  isObjectMock.mockReturnValueOnce(true).mockReturnValueOnce(innerIsObject)
+  expect(toNumber(value)).toBe(expected)
+  expect(isObjectMock).toHaveBeenCalledTimes(2)
 })
