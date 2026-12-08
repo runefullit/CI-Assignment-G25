@@ -1,5 +1,9 @@
-import { test, expect } from '@jest/globals'
-import difference from '../src/difference.js'
+import { jest, test, expect } from '@jest/globals'
+
+const isArrayLikeObjectMock = jest.fn()
+jest.unstable_mockModule('../src/isArrayLikeObject.js', () => ({ default: isArrayLikeObjectMock }))
+
+const { default: difference } = await import('../src/difference.js')
 
 /**
  * Basic arrays, excluding the values from the original
@@ -13,8 +17,23 @@ test.each([
   { array: ['a', 'b', 'c'], values: [['b']], expected: ['a', 'c'] },
   { array: [-1, 0, 1], values: [[0]], expected: [-1, 1] },
   { array: [1.5, 2.5, 3.5], values: [[2.5]], expected: [1.5, 3.5] },
-])('Excluding values of one array from the original: difference($array, $values) returns $expected', ({ array, values, expected }) => {
+])('Excluding values of one array from the original: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
   expect(difference(array, ...values)).toEqual(expected);
+})
+
+test.each([
+  { array: [2, 1], values: [2, 3], expected: [1] },
+  { array: [1, 2, 3], values: [2], expected: [1, 3] },
+  { array: [1, 2, 3], values: [1, 2, 3], expected: [] },
+  { array: [1, 2, 3], values: [4, 5, 6], expected: [1, 2, 3] },
+  { array: [1, 2, 3], values: [3, 2, 1, 0], expected: [] },
+  { array: ['a', 'b', 'c'], values: ['b'], expected: ['a', 'c'] },
+  { array: [-1, 0, 1], values: [0], expected: [-1, 1] },
+  { array: [1.5, 2.5, 3.5], values: [2.5], expected: [1.5, 3.5] },
+])('Excluding values of one un-spread array from the original: difference($array, $values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
+  expect(difference(array, values)).toEqual(expected);
 })
 
 /**
@@ -27,6 +46,7 @@ test.each([
   { array: [1, 2, 3], values: [[1], [], [2]], expected: [3] },
   { array: [1, 2, 3], values: [[1, 2, 3], [4]], expected: [] },
 ])('Excluding values of several arrays: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
   expect(difference(array, ...values)).toEqual(expected);
 })
 
@@ -40,6 +60,7 @@ test.each([
   { array: [1, 2, 3], values: [], expected: [1, 2, 3] },
   { array: [1, 2, 3], values: [[], []], expected: [1, 2, 3] },
 ])('Empty inputs: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
   expect(difference(array, ...values)).toEqual(expected);
 })
 
@@ -54,6 +75,7 @@ test.each([
   { array: [1, 1, 1], values: [[1]], expected: [] },
   { array: [1, 2, 3], values: [[3, 3, 3]], expected: [1, 2] },
 ])('Order and duplicates of the first array are kept: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
   expect(difference(array, ...values)).toEqual(expected);
 })
 
@@ -66,6 +88,7 @@ test.each([
   { array: [0], values: [[-0]], expected: [] },
   { array: [1, 2], values: [[NaN]], expected: [1, 2] },
 ])('Comparing values with SameValueZero: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
   expect(difference(array, ...values)).toEqual(expected);
 })
 
@@ -78,6 +101,7 @@ test.each([
   { array: [null, undefined], values: [[null]], expected: [undefined] },
   { array: [true, 1], values: [[true]], expected: [1] },
 ])('Typing of the values are strict: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
   expect(difference(array, ...values)).toEqual(expected);
 })
 
@@ -94,6 +118,7 @@ test.each([
   { array: [1, 2, 3], values: [[1], 2], expected: [2, 3] },
   { array: ['a', 'b'], values: ['a'], expected: ['a', 'b'] },
 ])('Values that are not arrays are ignored: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
   expect(difference(array, ...values)).toEqual(expected);
 })
 
@@ -108,6 +133,7 @@ test.each([
   { array: [object], values: [[object]], expected: [] },
   { array: [object, anotherObject], values: [[object]], expected: [anotherObject] },
 ])('Objects are compared by reference: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
   expect(difference(array, ...values)).toEqual(expected);
 })
 
@@ -119,6 +145,7 @@ test.each([
   { array: [[1, 2], 3], values: [[[1, 2], 3]], expected: [[1, 2], 3] },
   { array: [[1, 2], 3], values: [[3]], expected: [[1, 2]] },
 ])('Nested arrays are treated as their own values: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
   expect(difference(array, ...values)).toEqual(expected);
 })
 
@@ -134,5 +161,6 @@ test.each([
   { array: 10n, values: [], expected: [] },
   { array: new Set([1,2,3]), values: [], expected: [] },
 ])('Non-array-like inputs yield empty array: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(false);
   expect(difference(array, ...values)).toEqual(expected);
 })
