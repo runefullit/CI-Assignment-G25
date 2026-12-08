@@ -1,5 +1,6 @@
 [![Coverage Status](https://coveralls.io/repos/github/runefullit/CI-Assignment-G25/badge.svg?branch=main)](https://coveralls.io/github/runefullit/CI-Assignment-G25?branch=main)
 
+
 # Student template
 
 ## Purpose of this repository
