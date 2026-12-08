@@ -17,9 +17,23 @@ test.each([
   { array: ['a', 'b', 'c'], values: [['b']], expected: ['a', 'c'] },
   { array: [-1, 0, 1], values: [[0]], expected: [-1, 1] },
   { array: [1.5, 2.5, 3.5], values: [[2.5]], expected: [1.5, 3.5] },
-])('Excluding values of one array from the original: difference($array, $values) returns $expected', ({ array, values, expected }) => {
+])('Excluding values of one array from the original: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
   isArrayLikeObjectMock.mockReturnValue(true);
   expect(difference(array, ...values)).toEqual(expected);
+})
+
+test.each([
+  { array: [2, 1], values: [2, 3], expected: [1] },
+  { array: [1, 2, 3], values: [2], expected: [1, 3] },
+  { array: [1, 2, 3], values: [1, 2, 3], expected: [] },
+  { array: [1, 2, 3], values: [4, 5, 6], expected: [1, 2, 3] },
+  { array: [1, 2, 3], values: [3, 2, 1, 0], expected: [] },
+  { array: ['a', 'b', 'c'], values: ['b' ], expected: ['a', 'c'] },
+  { array: [-1, 0, 1], values: [0], expected: [-1, 1] },
+  { array: [1.5, 2.5, 3.5], values: [2.5], expected: [1.5, 3.5] },
+])('Excluding values of one un-spread array from the original: difference($array, $values) returns $expected', ({ array, values, expected }) => {
+  isArrayLikeObjectMock.mockReturnValue(true);
+  expect(difference(array, values)).toEqual(expected);
 })
 
 /**
