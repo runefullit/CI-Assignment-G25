@@ -29,11 +29,8 @@ test.each([
   },
   {
     col: { 'a': 1, 'b': 2, 'c': 1 },
-    it: (result, value, key) => {
-      (result[value] || (result[value] = [])).push(key)
-      return result
-    },
-    expected: { '1': ['a', 'c'], '2': ['b'] },
+    it: (sum, value) => sum + value,
+    expected: 4,
   },
 ])('Base cases without given accumulator: reduce($col, $it) returns $expected', ({ col, it, acc, expected }) => {
   expect(reduce(col, it)).toStrictEqual(expected)
