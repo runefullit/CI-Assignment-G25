@@ -3,8 +3,20 @@ name: Node unit tests and coverage
 on:
   push:
     branches: [ "main" ]
+    paths:
+      - "src/**"
+      - "test/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/node.js.yml"
   pull_request:
     branches: [ "main" ]
+    paths:
+      - "src/**"
+      - "test/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/node.js.yml"
 
 permissions:
   contents: read
