@@ -61,11 +61,11 @@ test('No arguments returns undefined: defaultTo() returns undefined', () => {
 })
 
 /**
- * NaN, the default code only checks for null/undefined, so NaN returns as is
+ * NaN returns default value in same way as documented
  */
 test.each([
-  { value: NaN, defaultValue: 10, expected: NaN },
-  { value: NaN, defaultValue: 'default', expected: NaN },
-])('NaN is returned as a valid value, instead of default: defaultTo($value, $defaultValue) returns $expected', ({ value, defaultValue, expected }) => {
+  { value: NaN, defaultValue: 10, expected: 10 },
+  { value: NaN, defaultValue: 'default', expected: 10 },
+])('NaN returns the default: defaultTo($value, $defaultValue) returns $expected', ({ value, defaultValue, expected }) => {
   expect(defaultTo(value, defaultValue)).toBe(expected);
 })
