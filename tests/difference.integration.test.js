@@ -116,7 +116,7 @@ test.each([
  */
 test.each([
   { array: [[1, 2], 3], values: [[[1, 2]]], expected: [[1, 2], 3] },
-  { array: [[1, 2], 3], values: [[[1, 2], 3]], expected: [[1, 2], 3] },
+  { array: [[1, 2], 3], values: [[[1, 2], 3]], expected: [[1, 2]] },
   { array: [[1, 2], 3], values: [[3]], expected: [[1, 2]] },
 ])('Nested arrays are treated as their own values: difference($array, ...$values) returns $expected', ({ array, values, expected }) => {
   expect(difference(array, ...values)).toEqual(expected);
